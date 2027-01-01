@@ -10,7 +10,12 @@
 html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(700px 420px at 50% -8%,#2c1f12,var(--bg) 62%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;padding-bottom:118px}
 [dir=rtl] body{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:14px 16px 30px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.head-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.home-link{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:7px 14px;font-size:14px;text-decoration:none;white-space:nowrap;background:rgba(201,162,39,.08)}
+.home-link:hover,.home-link:focus-visible{background:rgba(201,162,39,.2);outline:none}
+.home-link .arr{display:inline-block}[dir=rtl] .home-link .arr{transform:scaleX(-1)}
+@media(max-width:560px){.logo{font-size:15px;letter-spacing:.22em}.home-link,.lang{padding:7px 11px;font-size:13px}}
 .logo{letter-spacing:.32em;font-weight:700;color:var(--gold2);font-size:17px}.logo small{display:block;letter-spacing:.14em;font-size:8px;color:var(--muted);margin-top:3px}
 .lang{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
 .hero{text-align:center;padding:26px 8px 8px}.kicker{letter-spacing:.38em;font-size:10px;color:var(--gold);text-transform:uppercase}
@@ -63,7 +68,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo">DEWANBREW<small>YEMENI COFFEE · LEE'S SUMMIT, MISSOURI</small></div>
-<button class="lang" id="langBtn">عربي</button></header>
+<div class="head-actions"><a class="home-link" href="https://dewanbrew.com/"><span class="arr" aria-hidden="true">←</span><span data-en="Back to Home" data-ar="العودة للرئيسية">Back to Home</span></a>
+<button class="lang" id="langBtn">عربي</button></div></header>
 <section class="hero">
 <div class="kicker" data-en="The Shop" data-ar="المتجر">The Shop</div>
 <h1 data-en="Fill your box, your way" data-ar="عبّي علبتك على ذوقك">Fill your box, your way</h1>
