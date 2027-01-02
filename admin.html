@@ -9,19 +9,23 @@
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{letter-spacing:.3em;font-weight:700;color:var(--gold2)} .logo small{display:block;letter-spacing:.1em;color:var(--muted);font-size:11px;margin-top:4px}
-h1{font-size:26px;margin:18px 0 6px}.sub{color:var(--muted);line-height:1.7;margin:0 0 16px}
-.btn{border:1px solid var(--gold);background:var(--panel);color:var(--cream);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}
+h1{font-size:26px;margin:18px 0 6px}h2{color:var(--gold2);margin:26px 0 8px}.sub{color:var(--muted);line-height:1.7;margin:0 0 16px}
+.btn{border:1px solid var(--gold);background:var(--panel);color:var(--cream);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.gold{background:linear-gradient(180deg,#f2d67c,var(--gold));color:#241708;font-weight:700;border:0}
 .btn.danger{border-color:var(--danger);color:var(--danger)} .btn:active{transform:scale(.98)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;position:sticky;top:0;background:rgba(11,9,8,.92);padding:10px 0;z-index:5}
+.tab{border:1px solid rgba(201,162,39,.6);background:var(--panel);color:var(--cream);border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer}
+.tab.active{background:linear-gradient(180deg,#f2d67c,var(--gold));color:#241708;font-weight:700;border:0}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.note{border:1px solid rgba(201,162,39,.55);background:rgba(201,162,39,.08);border-radius:16px;padding:14px 16px;line-height:1.8;color:var(--cream);margin:14px 0}
-.note b{color:var(--gold2)} .note a{color:var(--gold2)}
+.note{border:1px solid rgba(201,162,39,.55);background:rgba(201,162,39,.08);border-radius:16px;padding:14px 16px;line-height:1.8;margin:14px 0}
+.note b{color:var(--gold2)}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:linear-gradient(165deg,var(--panel2),#130d07);border:1px solid rgba(201,162,39,.5);border-radius:20px;padding:16px}
 .card img.preview{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#000;display:block}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}
-input,select{width:100%;border:1px solid rgba(201,162,39,.55);background:#0f0a06;color:var(--cream);border-radius:12px;padding:11px;font:inherit;outline:none}
-input:focus,select:focus{border-color:var(--gold2)}
+input,select,textarea{width:100%;border:1px solid rgba(201,162,39,.55);background:#0f0a06;color:var(--cream);border-radius:12px;padding:11px;font:inherit;outline:none}
+textarea{min-height:64px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold2)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .check{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--cream);font-size:15px}.check input{width:auto;transform:scale(1.3)}
 .cardbtns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
@@ -30,6 +34,15 @@ input:focus,select:focus{border-color:var(--gold2)}
 #status{margin:12px 0;min-height:24px;color:var(--gold2);line-height:1.7}
 .hidden{display:none!important}.ltr{direction:ltr;text-align:left}
 small.hint{color:var(--muted);line-height:1.7;display:block;margin-top:6px}
+.pv-announce{background:linear-gradient(90deg,#8a6d14,#c9a227,#8a6d14);color:#1c1206;text-align:center;font-weight:700;padding:10px;border-radius:14px;margin:10px 0}
+.pv-hero{text-align:center;padding:18px 10px}.pv-hero h3{font-size:30px;margin:6px 0}.pv-hero p{color:var(--muted)}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pv-card{background:#17100a;border:1px solid rgba(201,162,39,.45);border-radius:16px;overflow:hidden;position:relative}
+.pv-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
+.pv-card .bd{padding:10px}.pv-card .price{color:var(--gold2);font-weight:700}
+.pv-badge{position:absolute;top:8px;right:8px;background:var(--gold);color:#1c1206;font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px}
+.pv-desc{color:var(--muted);font-size:13px;line-height:1.6}
+.catrow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
 </style></head><body>
 <div class="wrap">
 <header><div class="logo">DEWANBREW<small>SHOP ADMIN · لوحة تحكم المتجر</small></div>
@@ -44,40 +57,74 @@ small.hint{color:var(--muted);line-height:1.7;display:block;margin-top:6px}
 <div id="confirmWrap"><label>تأكيد كلمة السر</label>
 <input type="password" id="passConfirm" autocomplete="new-password"></div>
 <button class="btn gold" id="gateBtn">دخول</button>
-<p class="sub" style="margin-top:14px;font-size:13px">ملحوظة صادقة: كلمة السر دي قفل على جهازك/متصفحك بس (محفوظة مشفّرة Hash في المتصفح)، مش حماية سيرفر. النشر الحقيقي للعملاء بيحتاج خطوة النشر تحت.</p>
+<p class="sub" style="margin-top:14px;font-size:13px">ملحوظة صادقة: كلمة السر دي قفل على جهازك/متصفحك بس (محفوظة مشفّرة Hash في المتصفح)، مش حماية سيرفر. النشر الحقيقي للعملاء بيحتاج خطوة النشر في تبويب «النشر».</p>
 <div id="gateStatus"></div>
 </section>
 
 <main id="panel" class="hidden">
-<h1>منتجات المتجر</h1>
-<p class="sub">عدّل الاسم والتصنيف والسعر والصورة والتوفر. السعر الفاضي = «قريبًا». التعديلات بتتحفظ تلقائيًا كمسودة في متصفحك، ولما تخلص انشرها عشان تظهر لكل العملاء.</p>
+<h1>لوحة تحكم المتجر</h1>
+<p class="sub">عدّل كل عناصر المتجر من هنا: المنتجات، نصوص الصفحة، التصنيفات. التعديلات بتتحفظ تلقائيًا كمسودة في متصفحك، وشوفها في «المعاينة»، ولما تخلص انشرها من تبويب «النشر» عشان تظهر لكل العملاء. السعر الفاضي = «قريبًا» والطلب مقفول لحد ما الأسعار تتحدد.</p>
+<div id="status"></div>
+<nav class="tabs">
+<button class="tab active" data-tab="products">المنتجات</button>
+<button class="tab" data-tab="texts">نصوص المتجر</button>
+<button class="tab" data-tab="cats">التصنيفات</button>
+<button class="tab" data-tab="preview">المعاينة</button>
+<button class="tab" data-tab="publish">النشر</button>
+</nav>
 
+<section id="tab-products">
 <div class="toolbar">
 <button class="btn gold" id="addBtn">+ إضافة منتج</button>
-<button class="btn" id="exportBtn">تنزيل products.json</button>
-<label class="btn" style="margin:0;color:var(--cream)">استيراد JSON<input type="file" id="importInput" accept=".json,application/json" class="hidden"></label>
 <button class="btn" id="reloadBtn">إعادة تحميل النسخة المنشورة</button>
-<button class="btn danger" id="resetPassBtn">تغيير كلمة السر</button>
 </div>
-<div id="status"></div>
 <div class="grid" id="grid"></div>
+</section>
 
+<section id="tab-texts" class="hidden">
+<h2>نصوص صفحة المتجر</h2>
+<p class="sub">كل نص بالعربي والإنجليزي. شريط الإعلان بيظهر فوق المتجر لو كتبت فيه حاجة، وسيبه فاضي لو مش عاوزه.</p>
+<div id="settingsForm"></div>
+</section>
+
+<section id="tab-cats" class="hidden">
+<h2>تصنيفات المنتجات</h2>
+<p class="sub">دي أزرار الفلترة اللي بتظهر فوق المنتجات. لو حذفت تصنيف، منتجاته هتفضل موجودة بس مش هتظهر تحت زر فلترة — غيّر تصنيفها الأول من تبويب المنتجات.</p>
+<div id="catsForm"></div>
+<button class="btn gold" id="addCatBtn">+ إضافة تصنيف</button>
+</section>
+
+<section id="tab-preview" class="hidden">
+<h2>معاينة قبل النشر</h2>
+<p class="sub">دي صورة تقريبية لشكل المتجر بعد تعديلاتك (بالعربي). الشكل النهائي على <a href="./" target="_blank" rel="noopener" style="color:var(--gold2)">shop.dewanbrew.com</a> بعد النشر.</p>
+<div id="preview"></div>
+</section>
+
+<section id="tab-publish" class="hidden">
+<h2>نشر التعديلات</h2>
 <div class="note">
-<b>إزاي تنشر التعديلات لكل العملاء؟</b><br>
-الطريقة السهلة: دوس «تنزيل products.json» وابعت الملف لميتو هنا في الشات، وهو ينشره فورًا.<br>
-أو انشر بنفسك من الكمبيوتر: حط GitHub Token بصلاحية كتابة المحتوى على repo المتجر بس، ودوس «نشر على المتجر». التوكن بيتحفظ في متصفحك انت بس لو علّمت على «افتكر التوكن»، وميتو مش بيشوفه. متبعتش التوكن في الشات أبدًا.
+<b>الطريقة السهلة:</b> دوس «تنزيل products.json» وابعت الملف لميتو هنا في الشات، وهو ينشره فورًا.<br><br>
+<b>أو انشر بنفسك من الكمبيوتر:</b> حط GitHub Token بصلاحية كتابة المحتوى على repo المتجر بس، ودوس «نشر على المتجر». التوكن بيتحفظ في متصفحك انت بس لو علّمت على «افتكر التوكن»، وميتو مش بيشوفه. متبعتش التوكن في الشات أبدًا.
 <label>GitHub Token (اختياري)</label>
 <input type="password" id="tokenInput" class="ltr" autocomplete="off" placeholder="github_pat_...">
 <label class="check"><input type="checkbox" id="rememberToken"> افتكر التوكن في المتصفح ده</label>
-<div class="toolbar"><button class="btn gold" id="publishBtn">نشر على المتجر</button></div>
+<div class="toolbar">
+<button class="btn gold" id="publishBtn">نشر على المتجر</button>
+<button class="btn" id="exportBtn">تنزيل products.json</button>
+<label class="btn" style="margin:0;color:var(--cream)">استيراد JSON<input type="file" id="importInput" accept=".json,application/json" class="hidden"></label>
+</div>
 <small class="hint">لعمل توكن: GitHub ← Settings ← Developer settings ← Fine-grained tokens ← اختار repo ‏dewanbrew-shop بس، وصلاحية Contents: Read and write.</small>
 </div>
+<div class="toolbar"><button class="btn danger" id="resetPassBtn">تغيير كلمة سر اللوحة</button></div>
+</section>
 </main>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const HASH_KEY='dewan_admin_hash',DRAFT_KEY='dewan_shop_draft',TOKEN_KEY='dewan_gh_token';
-let products=[];
+const HASH_KEY='dewan_admin_hash',DRAFT_KEY='dewan_shop_draft_v2',TOKEN_KEY='dewan_gh_token';
+const DEFAULT_SETTINGS={announcementEn:'',announcementAr:'',kickerEn:'The Shop',kickerAr:'المتجر',titleEn:'Fill your box, your way',titleAr:'عبّي علبتك على ذوقك',subtitleEn:'',subtitleAr:'',contactEmail:'contact@dewanbrew.com',addressEn:"Lee's Summit, Missouri",addressAr:"Lee's Summit, Missouri",hoursEn:'',hoursAr:'',orderingNoteEn:'',orderingNoteAr:''};
+const DEFAULT_CATS=[{id:'sweets',en:'Oriental Sweets',ar:'حلويات شرقية'},{id:'coffee',en:'Coffee',ar:'قهوة'},{id:'drinks',en:'Drinks',ar:'مشروبات'}];
+let shop={settings:{...DEFAULT_SETTINGS},categories:structuredClone(DEFAULT_CATS),products:[]};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(msg){$('status').textContent=msg;}
 async function sha256(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}
@@ -101,28 +148,34 @@ $('gateBtn').onclick=async()=>{
 $('passInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('gateBtn').click();});
 $('logoutBtn').onclick=()=>{sessionStorage.removeItem('dewan_admin_open');location.reload();};
 $('resetPassBtn').onclick=()=>{if(confirm('هتمسح كلمة السر الحالية وتعمل واحدة جديدة؟')){localStorage.removeItem(HASH_KEY);sessionStorage.removeItem('dewan_admin_open');location.reload();}};
-
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ ['products','texts','cats','preview','publish'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+ if(b.dataset.tab==='preview')renderPreview();
+});
+function normalize(data){
+ if(Array.isArray(data))return{settings:{...DEFAULT_SETTINGS},categories:structuredClone(DEFAULT_CATS),products:data};
+ return{settings:{...DEFAULT_SETTINGS,...(data.settings||{})},categories:(data.categories&&data.categories.length)?data.categories:structuredClone(DEFAULT_CATS),products:data.products||[]};
+}
 async function loadLive(){
  const r=await fetch('products.json',{cache:'no-store'});
  if(!r.ok)throw new Error('products.json not found');
- const data=await r.json();
- if(!Array.isArray(data))throw new Error('bad data');
- return data;
+ return normalize(await r.json());
 }
 async function openPanel(){
  $('gate').classList.add('hidden');$('panel').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');
  const savedToken=localStorage.getItem(TOKEN_KEY);
  if(savedToken){$('tokenInput').value=savedToken;$('rememberToken').checked=true;}
- const draft=localStorage.getItem(DRAFT_KEY);
- if(draft){try{products=JSON.parse(draft);status('اتفتحت مسودتك المحفوظة في المتصفح.');render();return;}catch(e){}}
- try{products=await loadLive();status('اتحمّلت المنتجات المنشورة حاليًا.');}
- catch(e){products=[];status('معرفتش أحمّل products.json. لو فاتح الملف من جهازك، استورد JSON أو افتح اللوحة من shop.dewanbrew.com/admin.html');}
- render();
+ const draft=localStorage.getItem(DRAFT_KEY)||localStorage.getItem('dewan_shop_draft');
+ if(draft){try{shop=normalize(JSON.parse(draft));status('اتفتحت مسودتك المحفوظة في المتصفح.');renderAll();return;}catch(e){}}
+ try{shop=await loadLive();status('اتحمّل المتجر المنشور حاليًا.');}
+ catch(e){status('معرفتش أحمّل products.json. افتح اللوحة من shop.dewanbrew.com/admin.html أو استورد JSON من تبويب النشر.');}
+ renderAll();
 }
-function saveDraft(){localStorage.setItem(DRAFT_KEY,JSON.stringify(products));status('اتحفظت المسودة في متصفحك ✓ — لسه ما اتنشرتش للعملاء.');}
-const CATS=[['sweets','حلويات شرقية'],['coffee','قهوة'],['drinks','مشروبات']];
-function render(){
- $('grid').innerHTML=products.map((p,i)=>`
+function saveDraft(){localStorage.setItem(DRAFT_KEY,JSON.stringify(shop));status('اتحفظت المسودة في متصفحك ✓ — لسه ما اتنشرتش للعملاء.');}
+function renderAll(){renderProducts();renderSettings();renderCats();}
+function renderProducts(){
+ $('grid').innerHTML=shop.products.map((p,i)=>`
  <article class="card">
   <img class="preview" src="${esc(p.img||'')}" alt="">
   <label>تغيير الصورة</label>
@@ -132,10 +185,19 @@ function render(){
    <div><label>الاسم بالإنجليزي</label><input class="ltr" value="${esc(p.en||'')}" data-f="en" data-i="${i}"></div>
   </div>
   <div class="row">
-   <div><label>التصنيف</label><select data-f="cat" data-i="${i}">${CATS.map(c=>`<option value="${c[0]}" ${p.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></div>
+   <div><label>الوصف بالعربي</label><textarea data-f="descAr" data-i="${i}">${esc(p.descAr||'')}</textarea></div>
+   <div><label>الوصف بالإنجليزي</label><textarea class="ltr" data-f="descEn" data-i="${i}">${esc(p.descEn||'')}</textarea></div>
+  </div>
+  <div class="row">
+   <div><label>شارة على الصورة بالعربي (اختياري)</label><input value="${esc(p.badgeAr||'')}" placeholder="الأكثر طلبًا" data-f="badgeAr" data-i="${i}"></div>
+   <div><label>الشارة بالإنجليزي</label><input class="ltr" value="${esc(p.badgeEn||'')}" placeholder="Best seller" data-f="badgeEn" data-i="${i}"></div>
+  </div>
+  <div class="row">
+   <div><label>التصنيف</label><select data-f="cat" data-i="${i}">${shop.categories.map(c=>`<option value="${esc(c.id)}" ${p.cat===c.id?'selected':''}>${esc(c.ar)}</option>`).join('')}</select></div>
    <div><label>السعر بالدولار (فاضي = قريبًا)</label><input type="number" min="0" step="0.01" class="ltr" value="${p.price??''}" placeholder="قريبًا" data-f="price" data-i="${i}"></div>
   </div>
   <label class="check"><input type="checkbox" data-f="available" data-i="${i}" ${p.available!==false?'checked':''}> متوفر ويظهر في المتجر</label>
+  <label class="check"><input type="checkbox" data-f="featured" data-i="${i}" ${p.featured?'checked':''}> منتج مميز (نجمة في المعاينة)</label>
   <div class="cardbtns">
    <button class="btn" data-move="-1" data-i="${i}">↑ تقديم</button>
    <button class="btn" data-move="1" data-i="${i}">↓ تأخير</button>
@@ -144,8 +206,8 @@ function render(){
  </article>`).join('')||'<p class="sub">مفيش منتجات. ضيف منتج أو استورد JSON.</p>';
  document.querySelectorAll('[data-f]').forEach(el=>{
   el.oninput=el.onchange=()=>{
-   const p=products[+el.dataset.i],f=el.dataset.f;
-   if(f==='available')p.available=el.checked;
+   const p=shop.products[+el.dataset.i],f=el.dataset.f;
+   if(f==='available'||f==='featured')p[f]=el.checked;
    else if(f==='price')p.price=el.value===''?null:+el.value;
    else p[f]=el.value;
    saveDraft();
@@ -161,42 +223,92 @@ function render(){
     c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     URL.revokeObjectURL(url);
-    products[+el.dataset.img].img=c.toDataURL('image/jpeg',.82);
-    saveDraft();render();status('الصورة اتبدلت واتصغرت عشان الموقع يفضل سريع ✓');
+    shop.products[+el.dataset.img].img=c.toDataURL('image/jpeg',.82);
+    saveDraft();renderProducts();status('الصورة اتبدلت واتصغرت عشان الموقع يفضل سريع ✓');
    };
    img.src=url;
   };
  });
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-  const p=products[+b.dataset.del];
-  if(confirm('تحذف «'+(p.ar||p.en)+'» من المتجر؟')){products.splice(+b.dataset.del,1);saveDraft();render();}
+  const p=shop.products[+b.dataset.del];
+  if(confirm('تحذف «'+(p.ar||p.en)+'» من المتجر؟')){shop.products.splice(+b.dataset.del,1);saveDraft();renderProducts();}
  });
  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
   const i=+b.dataset.i,j=i+ +b.dataset.move;
-  if(j<0||j>=products.length)return;
-  [products[i],products[j]]=[products[j],products[i]];saveDraft();render();
+  if(j<0||j>=shop.products.length)return;
+  [shop.products[i],shop.products[j]]=[shop.products[j],shop.products[i]];saveDraft();renderProducts();
  });
 }
+const SETTING_FIELDS=[
+ ['announcement','شريط إعلان فوق المتجر (فاضي = مخفي)','textarea'],
+ ['kicker','كلمة صغيرة فوق العنوان','input'],
+ ['title','العنوان الرئيسي','input'],
+ ['subtitle','النص تحت العنوان','textarea'],
+ ['contactEmail','إيميل التواصل (بيظهر للعملاء)','email'],
+ ['address','العنوان','input'],
+ ['hours','ساعات العمل (فاضي = مخفي)','input'],
+ ['orderingNote','ملحوظة الطلب في صفحة إتمام الطلب','textarea']
+];
+function renderSettings(){
+ $('settingsForm').innerHTML=SETTING_FIELDS.map(([key,label,type])=>{
+  if(type==='email')return `<div class="card" style="margin-bottom:12px"><label>${label}</label><input class="ltr" value="${esc(shop.settings.contactEmail||'')}" data-s="contactEmail"></div>`;
+  const ar=key+'Ar',en=key+'En';
+  const field=(k,cls)=>type==='textarea'?`<textarea class="${cls}" data-s="${k}">${esc(shop.settings[k]||'')}</textarea>`:`<input class="${cls}" value="${esc(shop.settings[k]||'')}" data-s="${k}">`;
+  return `<div class="card" style="margin-bottom:12px"><b style="color:var(--gold2)">${label}</b><div class="row"><div><label>بالعربي</label>${field(ar,'')}</div><div><label>بالإنجليزي</label>${field(en,'ltr')}</div></div></div>`;
+ }).join('');
+ document.querySelectorAll('[data-s]').forEach(el=>el.oninput=()=>{shop.settings[el.dataset.s]=el.value;saveDraft();});
+}
+function renderCats(){
+ $('catsForm').innerHTML=shop.categories.map((c,i)=>`
+ <div class="catrow">
+  <div><label>اسم التصنيف بالعربي</label><input value="${esc(c.ar)}" data-cat="ar" data-i="${i}"></div>
+  <div><label>بالإنجليزي</label><input class="ltr" value="${esc(c.en)}" data-cat="en" data-i="${i}"></div>
+  <button class="btn danger" data-catdel="${i}">حذف</button>
+ </div>`).join('');
+ document.querySelectorAll('[data-cat]').forEach(el=>el.oninput=()=>{shop.categories[+el.dataset.i][el.dataset.cat]=el.value;saveDraft();});
+ document.querySelectorAll('[data-catdel]').forEach(b=>b.onclick=()=>{
+  const c=shop.categories[+b.dataset.catdel];
+  const used=shop.products.filter(p=>p.cat===c.id).length;
+  if(confirm('تحذف تصنيف «'+c.ar+'»؟'+(used?' فيه '+used+' منتج تحته، هيفضلوا موجودين بس من غير زر فلترة.':''))){
+   shop.categories.splice(+b.dataset.catdel,1);saveDraft();renderCats();renderProducts();}
+ });
+}
+$('addCatBtn').onclick=()=>{shop.categories.push({id:'cat-'+Date.now(),en:'New category',ar:'تصنيف جديد'});saveDraft();renderCats();renderProducts();};
+function renderPreview(){
+ const S=shop.settings;
+ $('preview').innerHTML=`
+ ${S.announcementAr?`<div class="pv-announce">${esc(S.announcementAr)}</div>`:''}
+ <div class="pv-hero"><div style="letter-spacing:.3em;color:var(--gold2)">${esc(S.kickerAr||'')}</div>
+ <h3>${esc(S.titleAr||'')}</h3><p>${esc(S.subtitleAr||'')}</p></div>
+ <div class="toolbar" style="justify-content:center">${shop.categories.map(c=>`<span class="btn">${esc(c.ar)}</span>`).join('')}</div>
+ <div class="pv-grid">${shop.products.filter(p=>p.available!==false).map(p=>`
+  <article class="pv-card">${p.badgeAr?`<span class="pv-badge">${esc(p.badgeAr)}</span>`:''}
+  <img src="${esc(p.img||'')}" alt=""><div class="bd"><b>${p.featured?'★ ':''}${esc(p.ar||p.en)}</b>
+  ${p.descAr?`<div class="pv-desc">${esc(p.descAr)}</div>`:''}
+  <div class="price">${p.price===null||p.price===undefined||p.price===''?'قريبًا':'$'+(+p.price).toFixed(2)}</div></div></article>`).join('')}</div>
+ <p class="sub" style="text-align:center;margin-top:16px">${esc(S.contactEmail||'')}${S.addressAr?' · '+esc(S.addressAr):''}${S.hoursAr?' · '+esc(S.hoursAr):''}</p>`;
+}
 $('addBtn').onclick=()=>{
- products.push({id:'item-'+Date.now(),en:'New item',ar:'منتج جديد',img:'',cat:'coffee',price:null,available:true});
- saveDraft();render();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+ shop.products.push({id:'item-'+Date.now(),en:'New item',ar:'منتج جديد',descEn:'',descAr:'',badgeEn:'',badgeAr:'',img:'',cat:(shop.categories[0]||{}).id||'coffee',price:null,available:true,featured:false});
+ saveDraft();renderProducts();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 };
-function cleanProducts(){
- return products.map(p=>({id:p.id||('item-'+Math.random().toString(36).slice(2,8)),en:p.en||'',ar:p.ar||'',img:p.img||'',cat:p.cat||'coffee',price:(p.price===null||p.price===undefined||p.price==='')?null:+p.price,available:p.available!==false}));
+function cleanShop(){
+ return{settings:{...shop.settings},categories:shop.categories.map(c=>({id:c.id,en:c.en||'',ar:c.ar||''})),
+ products:shop.products.map(p=>({id:p.id||('item-'+Math.random().toString(36).slice(2,8)),en:p.en||'',ar:p.ar||'',descEn:p.descEn||'',descAr:p.descAr||'',badgeEn:p.badgeEn||'',badgeAr:p.badgeAr||'',img:p.img||'',cat:p.cat||'coffee',price:(p.price===null||p.price===undefined||p.price==='')?null:+p.price,available:p.available!==false,featured:!!p.featured}))};
 }
 $('exportBtn').onclick=()=>{
- const blob=new Blob([JSON.stringify(cleanProducts(),null,2)],{type:'application/json'});
+ const blob=new Blob([JSON.stringify(cleanShop(),null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='products.json';a.click();
- URL.revokeObjectURL(a.href);status('نزل ملف products.json — ابعته لميتو في الشات عشان ينشره، أو انشر بالتوكن تحت.');
+ URL.revokeObjectURL(a.href);status('نزل ملف products.json — ابعته لميتو في الشات عشان ينشره، أو انشر بالتوكن.');
 };
 $('importInput').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
- try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw 0;products=data;saveDraft();render();status('اتستوردت المنتجات ✓');}
- catch(err){status('الملف ده مش JSON منتجات سليم.');}
+ try{shop=normalize(JSON.parse(await file.text()));saveDraft();renderAll();status('اتستورد المتجر ✓');}
+ catch(err){status('الملف ده مش JSON متجر سليم.');}
 };
 $('reloadBtn').onclick=async()=>{
  if(!confirm('هتستبدل مسودتك بالنسخة المنشورة حاليًا؟'))return;
- try{products=await loadLive();saveDraft();render();status('اتحمّلت النسخة المنشورة.');}
+ try{shop=await loadLive();saveDraft();renderAll();status('اتحمّلت النسخة المنشورة.');}
  catch(e){status('معرفتش أحمّل النسخة المنشورة.');}
 };
 $('publishBtn').onclick=async()=>{
@@ -211,9 +323,9 @@ $('publishBtn').onclick=async()=>{
   const get=await fetch(api+'?ref=main',{headers});
   if(get.ok)sha=(await get.json()).sha;
   else if(get.status!==404)throw new Error('GitHub '+get.status);
-  const content=btoa(unescape(encodeURIComponent(JSON.stringify(cleanProducts(),null,2))));
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(cleanShop(),null,2))));
   const put=await fetch(api,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},
-   body:JSON.stringify({message:'Update shop products from admin panel',content,branch:'main',...(sha?{sha}:{})})});
+   body:JSON.stringify({message:'Update shop from admin panel',content,branch:'main',...(sha?{sha}:{})})});
   if(!put.ok)throw new Error('GitHub '+put.status+' '+(await put.text()).slice(0,160));
   localStorage.removeItem(DRAFT_KEY);
   status('اتنشرت التعديلات ✓ هتظهر على shop.dewanbrew.com بعد دقيقة تقريبًا. اعمل تحديث للصفحة.');
